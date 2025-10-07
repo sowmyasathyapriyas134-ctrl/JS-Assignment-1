@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whack-a-Mole Layout</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="game-container">
+        <!-- 1. Game Title -->
+        <h1>Whack-a-Mole</h1>
+        
+        <!-- 2. Score Display -->
+        <div class="score-panel">
+            <span>Score: <span id="score">0</span></span>
+            <span>Time Left: <span id="time">30s</span></span>
+        </div>
+
+        <!-- 3. Game Board with 3 Moles -->
+        <div class="game-board">
+            <!-- Mole Hole 1 -->
+            <div class="mole-hole" data-hole="1">
+                <button class="mole-button" data-index="0">Mole 1</button>
+            </div>
+            
+            <!-- Mole Hole 2 -->
+            <div class="mole-hole" data-hole="2">
+                <button class="mole-button" data-index="1">Mole 2</button>
+            </div>
+            
+            <!-- Mole Hole 3 -->
+            <div class="mole-hole" data-hole="3">
+                <button class="mole-button" data-index="2">Mole 3</button>
+            </div>
+        </div>
+
+        <!-- 4. Restart Button -->
+        <button class="restart-button" id="restartButton">
+            Restart Game
+        </button>
+        
+        <!-- Demonstration of the required .active class -->
+        <p style="margin-top: 20px; font-size: 0.9rem; color: #4e342e;">
+            *Visual demo: Click "Restart Game" to see the active mole style.*
+        </p>
+
+    </div>
+
+</body>
+</html>

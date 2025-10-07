@@ -1,0 +1,129 @@
+/* Base styles and variables for easy theme changes */
+:root {
+    --primary-color: #2c5213; /* Dark green for background/accents */
+    --secondary-color: #a8793b; /* Brown/Earth color for holes */
+    --mole-color: #633; /* Mole color (subtle brown) */
+    --active-whack-color: #e74c3c; /* Bright red for the active/whackable mole */
+    --font-family: 'Changa One', cursive;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 10px;
+    background-color: #79ac78; /* Light grass color */
+    font-family: var(--font-family);
+    color: var(--primary-color);
+}
+
+/* Game Container and Header Styling */
+.game-container {
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    background: #fff8e1; /* Creamy card background */
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: var(--primary-color);
+    text-shadow: 2px 2px 0 #555;
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+/* Score Panel */
+.score-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    background-color: #f7e6c4;
+    border-radius: 10px;
+    border: 3px solid var(--secondary-color);
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* Game Board (Mole Holes) */
+.game-board {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    margin-bottom: 20px;
+    padding: 20px 10px;
+    border-radius: 15px;
+    background-color: #5d4037; /* Darker dirt color */
+}
+
+.mole-hole {
+    /* The round hole/ground visual element */
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    max-width: 150px;
+    background-color: var(--secondary-color);
+    border-radius: 50%;
+    border: 5px solid #4e342e;
+    overflow: hidden; /* Clips the mole when it's hidden */
+    box-shadow: inset 0 5px 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.mole-button {
+    /* The mole itself, starting below the hole */
+    appearance: none;
+    border: none;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    background-color: var(--mole-color);
+    border-radius: 50%;
+    transition: transform 0.3s ease-out; /* Smooth pop-up/hide animation */
+    transform: translateY(100%); /* Mole starts hidden below the surface */
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.5);
+    font-size: 0;
+    position: absolute;
+}
+
+/* --- REQUIRED CLASS FOR JS USAGE --- */
+.mole-button.active {
+    /* When JavaScript adds this class, the mole pops up */
+    transform: translateY(0); /* Move the mole up to cover the hole */
+    background-color: var(--active-whack-color);
+    border: 5px solid #c0392b;
+}
+/* ---------------------------------- */
+
+
+/* Restart Button Styling */
+.restart-button {
+    padding: 10px 25px;
+    font-size: 1.2rem;
+    font-family: var(--font-family);
+    color: white;
+    background-color: var(--primary-color);
+    border: 3px solid #1e3a12;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #1e3a12;
+    transition: all 0.1s;
+}
+
+.restart-button:hover {
+    background-color: #3b6e1e;
+}
+
+.restart-button:active {
+    box-shadow: 0 0 0 #1e3a12;
+    transform: translateY(4px);
+}
